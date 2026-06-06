@@ -1,0 +1,21 @@
+{
+  "name": "local network check",
+  "timeout_seconds": 3,
+  "targets": [
+    {
+      "host": "localhost",
+      "check_type": "dns"
+    },
+    {
+      "host": "example.com",
+      "check_type": "http",
+      "scheme": "https",
+      "path": "/"
+    },
+    {
+      "host": "8.8.8.8",
+      "check_type": "tcp",
+      "port": 53
+    }
+  ]
+}
