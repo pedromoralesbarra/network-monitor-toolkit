@@ -8,6 +8,7 @@ Herramienta de portafolio en Python para monitorear redes, IPs, dominios, puerto
 - Monitoreo de puertos TCP.
 - Monitoreo HTTP/HTTPS con codigo de estado.
 - CLI para ejecutar monitoreos desde terminal.
+- Panel web local en `/app`.
 - API REST con documentacion interactiva en `/docs`.
 - SQLite para guardar historico de monitoreos.
 - Reportes Markdown generados en `reports/`.
@@ -102,6 +103,12 @@ Abrir documentacion:
 
 ```text
 http://127.0.0.1:8020/docs
+```
+
+Abrir panel web:
+
+```text
+http://127.0.0.1:8020/app
 ```
 
 Crear monitoreo:

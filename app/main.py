@@ -10,6 +10,7 @@ from app.reporting import build_markdown_report, save_report
 from app.repository import RunNotFoundError, get_report, get_run, list_runs, save_run
 from app.schemas import CheckType, MonitorRequest, MonitorRun, ReportResponse, StoredRun
 from app.security import require_api_key
+from app.web import render_web_app
 
 
 @asynccontextmanager
@@ -30,9 +31,15 @@ app = FastAPI(
 def root() -> dict[str, str]:
     return {
         "message": "Network Monitor Toolkit funcionando",
+        "app": "/app",
         "docs": "/docs",
         "health": "/health",
     }
+
+
+@app.get("/app", include_in_schema=False)
+def web_app():
+    return render_web_app()
 
 
 @app.get("/health", tags=["health"])

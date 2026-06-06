@@ -36,6 +36,14 @@ def test_health(client: TestClient) -> None:
     assert response.json() == {"status": "ok"}
 
 
+def test_web_app_loads(client: TestClient) -> None:
+    response = client.get("/app")
+
+    assert response.status_code == 200
+    assert "Network Monitor Toolkit" in response.text
+    assert "Nueva revision" in response.text
+
+
 def test_create_check_and_get_report(client: TestClient) -> None:
     response = client.post(
         "/checks",
